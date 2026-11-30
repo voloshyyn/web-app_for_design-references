@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.api import create_app
+from lab5_status import human_approval
 
 
 class Quiet(WSGIRequestHandler):
@@ -23,7 +24,7 @@ def main():
     observations = []
     result = {'timestamp': datetime.now(timezone.utc).isoformat(), 'actor': 'Codex',
               'authorization': 'User delegated validation on 2026-11-15',
-              'status': 'FAIL', 'human_validation': 'NOT_PERFORMED',
+              'status': 'FAIL', 'human_validation': human_approval(),
               'scope': 'REST API user journey; UI click-count not evaluated',
               'observations': observations}
     with TemporaryDirectory() as directory:

@@ -2,7 +2,7 @@ F                                                                        [100%]
 ================================== FAILURES ===================================
 __________________________ test_reference_lifecycle ___________________________
 
-api = <function api.<locals>.call at 0x000001B806611760>
+api = <function api.<locals>.call at 0x0000014985135580>
 
     def test_reference_lifecycle(api):
         """REQ-F-001/002/004/007/008; AC-F-001.1, SCN-01."""
@@ -31,11 +31,11 @@ status = 201, template = None, raw = None
         with response:
             payload = response.read()
 >           assert response.status == status, payload
-E           AssertionError: b'{"type": "about:blank", "title": "Not Implemented", "status": 501, "detail": "Audit fault injection", "code": "INJECTED_MISSING_BEHAVIOR", "timestamp": "2026-11-14T22:47:42.784201+00:00", "instance": "/api/v1/references"}'
+E           AssertionError: b'{"type": "about:blank", "title": "Not Implemented", "status": 501, "detail": "Audit fault injection", "code": "INJECTED_MISSING_BEHAVIOR", "timestamp": "2026-11-15T18:19:24.628316+00:00", "instance": "/api/v1/references"}'
 E           assert 501 == 201
 E            +  where 501 = <HTTPError 501: 'Not Implemented'>.status
 
 tests\test_api.py:51: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_api.py::test_reference_lifecycle - AssertionError: b'{"type...
-1 failed in 0.70s
+1 failed in 0.67s

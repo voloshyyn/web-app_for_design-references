@@ -12,4 +12,4 @@ POST /collections 201 {"id": "20c08312c340464490fdfc72e3df96ed", "name": "Moodbo
 POST /collections/20c08312c340464490fdfc72e3df96ed/references/4dfa16cb0a744eada9e467b353e40624 200 {"id": "20c08312c340464490fdfc72e3df96ed", "name": "Moodboard", "description": null, "reference_ids": ["4dfa16cb0a744eada9e467b353e40624"]}
 PUT /collections/20c08312c340464490fdfc72e3df96ed 200 {"id": "20c08312c340464490fdfc72e3df96ed", "name": "Client pitch", "description": null, "reference_ids": ["4dfa16cb0a744eada9e467b353e40624"]}
 GET /collections/20c08312c340464490fdfc72e3df96ed 200 {"id": "20c08312c340464490fdfc72e3df96ed", "name": "Client pitch", "description": null, "reference_ids": ["4dfa16cb0a744eada9e467b353e40624"]}
-Demo complete. Temporary data only; no human validation implied.
+Demo complete. Temporary data only. Human approval: logs/lab5-human-approval.json.

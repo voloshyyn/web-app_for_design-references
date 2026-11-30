@@ -2,7 +2,7 @@ F                                                                        [100%]
 ================================== FAILURES ===================================
 ______________________ test_search_filter_and_pagination ______________________
 
-api = <function api.<locals>.call at 0x00000205C40154E0>
+api = <function api.<locals>.call at 0x000001E0A3DB5440>
 
     def test_search_filter_and_pagination(api):
         """SCN-03/04/06, REQ-F-005/006: AND, combined filters, case and boundaries."""
@@ -30,11 +30,11 @@ template = None, raw = None
         with response:
             payload = response.read()
 >           assert response.status == status, payload
-E           AssertionError: b'{"type": "about:blank", "title": "Not Implemented", "status": 501, "detail": "Audit fault injection", "code": "INJECTED_MISSING_BEHAVIOR", "timestamp": "2026-11-14T22:47:48.502138+00:00", "instance": "/api/v1/references"}'
+E           AssertionError: b'{"type": "about:blank", "title": "Not Implemented", "status": 501, "detail": "Audit fault injection", "code": "INJECTED_MISSING_BEHAVIOR", "timestamp": "2026-11-15T18:19:30.483588+00:00", "instance": "/api/v1/references"}'
 E           assert 501 == 200
 E            +  where 501 = <HTTPError 501: 'Not Implemented'>.status
 
 tests\test_api.py:51: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_api.py::test_search_filter_and_pagination - AssertionError:...
-1 failed in 0.69s
+1 failed in 0.66s

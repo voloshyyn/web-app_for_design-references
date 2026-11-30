@@ -2,7 +2,7 @@ F                                                                        [100%]
 ================================== FAILURES ===================================
 _______________________________ test_categories _______________________________
 
-api = <function api.<locals>.call at 0x000001B4E0E454E0>
+api = <function api.<locals>.call at 0x0000017D55745440>
 
     def test_categories(api):
         """SCN-05: default protected, migration preserves all references."""
@@ -31,11 +31,11 @@ template = '/categories/{name}', raw = None
         with response:
             payload = response.read()
 >           assert response.status == status, payload
-E           AssertionError: b'{"type": "about:blank", "title": "Not Implemented", "status": 501, "detail": "Audit fault injection", "code": "INJECTED_MISSING_BEHAVIOR", "timestamp": "2026-11-14T22:47:43.942400+00:00", "instance": "/api/v1/categories/Custom"}'
+E           AssertionError: b'{"type": "about:blank", "title": "Not Implemented", "status": 501, "detail": "Audit fault injection", "code": "INJECTED_MISSING_BEHAVIOR", "timestamp": "2026-11-15T18:19:25.736140+00:00", "instance": "/api/v1/categories/Custom"}'
 E           assert 501 == 200
 E            +  where 501 = <HTTPError 501: 'Not Implemented'>.status
 
 tests\test_api.py:51: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_api.py::test_categories - AssertionError: b'{"type": "about...
-1 failed in 0.73s
+1 failed in 0.70s

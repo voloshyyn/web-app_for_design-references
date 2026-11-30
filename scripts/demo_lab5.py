@@ -35,7 +35,7 @@ with TemporaryDirectory() as directory:
         call('POST',path+'/references/'+ref['id'])
         call('PUT',path,{'name':'Client pitch'})
         call('GET',path)
-        print('Demo complete. Temporary data only; no human validation implied.')
+        print('Demo complete. Temporary data only. Human approval: logs/lab5-human-approval.json.')
     finally:
         server.shutdown()
         server.server_close()

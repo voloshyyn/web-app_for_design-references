@@ -2,7 +2,7 @@ F                                                                        [100%]
 ================================== FAILURES ===================================
 __________________________ test_reference_lifecycle ___________________________
 
-api = <function api.<locals>.call at 0x000002A5D5DD14E0>
+api = <function api.<locals>.call at 0x0000028DE6F35440>
 
     def test_reference_lifecycle(api):
         """REQ-F-001/002/004/007/008; AC-F-001.1, SCN-01."""
@@ -16,7 +16,7 @@ api = <function api.<locals>.call at 0x000002A5D5DD14E0>
 tests\test_api.py:81: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-method = 'GET', path = '/references/cd1ebd9878d54dc690ccbbdc29f448b7'
+method = 'GET', path = '/references/d753213dea1d4672a00aa549286e249f'
 body = None, status = 200, template = '/references/{id}', raw = None
 
     def call(method, path, body=None, status=200, template=None, raw=None):
@@ -30,11 +30,11 @@ body = None, status = 200, template = '/references/{id}', raw = None
         with response:
             payload = response.read()
 >           assert response.status == status, payload
-E           AssertionError: b'{"type": "about:blank", "title": "Not Implemented", "status": 501, "detail": "Audit fault injection", "code": "INJEC...", "timestamp": "2026-11-14T22:47:49.607054+00:00", "instance": "/api/v1/references/cd1ebd9878d54dc690ccbbdc29f448b7"}'
+E           AssertionError: b'{"type": "about:blank", "title": "Not Implemented", "status": 501, "detail": "Audit fault injection", "code": "INJEC...", "timestamp": "2026-11-15T18:19:31.646778+00:00", "instance": "/api/v1/references/d753213dea1d4672a00aa549286e249f"}'
 E           assert 501 == 200
 E            +  where 501 = <HTTPError 501: 'Not Implemented'>.status
 
 tests\test_api.py:51: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_api.py::test_reference_lifecycle - AssertionError: b'{"type...
-1 failed in 0.68s
+1 failed in 0.69s

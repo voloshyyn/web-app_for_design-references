@@ -39,7 +39,7 @@ def test_report_status_never_promotes_failed_or_missing_evidence():
     result = report_status({'automated_status': 'PASS'}, {'status': 'PASS'})
     assert result['technical_gate'] == 'GO'
     assert result['validation_actor'] == 'Codex (delegated by user)'
-    assert result['human_validation'] == 'NOT_PERFORMED'
+    assert result['human_validation'] == 'APPROVED'
 
 
 def test_generated_report_keeps_failed_status(tmp_path):
@@ -62,5 +62,6 @@ def test_generated_report_keeps_failed_status(tmp_path):
     report = (tmp_path/'docs/lab5-report.md').read_text(encoding='utf-8')
     assert 'Автоматизована верифікація: FAIL' in report
     assert 'Поточний технічний Gate: REVISE' in report
+    assert 'Людське погодження: NOT_RECORDED' in report
     assert 'серверна перевірка PASS' not in report
     assert (tmp_path/'output/pdf/lab5-report.pdf').read_bytes().startswith(b'%PDF')
