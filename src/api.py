@@ -139,12 +139,8 @@ class Application:
                             "Expected a JSON object (max 1 MiB).",
                         ) from err
                 raw_qs = environ.get("QUERY_STRING", "")
-                query = {
-                    k: v[-1] for k, v in parse_qs(raw_qs, keep_blank_values=True).items()
-                }
-                status, payload = self.service.execute(
-                    operation_id, match.groupdict(), query, body
-                )
+                query = {k: v[-1] for k, v in parse_qs(raw_qs, keep_blank_values=True).items()}
+                status, payload = self.service.execute(operation_id, match.groupdict(), query, body)
             except ApiError as error:
                 status = error.status
                 payload = problem(status, error.code, error.detail, path)

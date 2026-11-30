@@ -1,4 +1,5 @@
 """Automated verification of README, API documentation (Python + OpenAPI), and User Guide."""
+from base64 import b64encode
 from datetime import datetime, timezone
 import importlib
 import inspect
@@ -6,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -17,7 +19,38 @@ from wsgiref.simple_server import WSGIRequestHandler, make_server
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from scripts import generate_api_docs
 from src.api import create_app
+
+
+def powershell_examples(markdown: str) -> list[str]:
+    """Read PowerShell blocks containing HTTP requests from the documentation."""
+    return [
+        block for block in re.findall(r"```powershell\n(.*?)\n```", markdown, re.S)
+        if "Invoke-RestMethod" in block
+    ]
+
+
+def run_example(command: str, port: int) -> object:
+    """Run the documented command against the isolated server and read its result."""
+    shell = shutil.which("pwsh") or shutil.which("powershell")
+    if not shell:
+        raise RuntimeError("PowerShell is required to verify the documented examples.")
+    command = command.replace("127.0.0.1:8000", f"127.0.0.1:{port}")
+    script = (
+        "[Console]::OutputEncoding = [Text.Encoding]::UTF8\n"
+        "$ErrorActionPreference = 'Stop'\n"
+        "$result = & {\n" + command + "\n}\n"
+        "ConvertTo-Json -InputObject $result -Depth 10 -Compress"
+    )
+    encoded = b64encode(script.encode("utf-16-le")).decode("ascii")
+    result = subprocess.run(
+        [shell, "-NoProfile", "-NonInteractive", "-EncodedCommand", encoded],
+        capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20,
+    )
+    if result.returncode:
+        raise RuntimeError(result.stderr.strip() or f"PowerShell exit {result.returncode}")
+    return json.loads(result.stdout)
 
 
 class QuietHandler(WSGIRequestHandler):
@@ -62,7 +95,7 @@ def verify_readme() -> dict:
     sections_ok = all(k in readme for k in required_keywords)
 
     checks = []
-    env = dict(os.environ, PYTHONPATH=f"{ROOT / '.lab5-deps'};{ROOT}", PYTHONUTF8="1")
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join(map(str, (ROOT / ".lab5-deps", ROOT))), PYTHONUTF8="1")
 
     # 1. CLI help verification
     cli_proc = subprocess.run(
@@ -110,6 +143,13 @@ def verify_readme() -> dict:
         thread = Thread(target=server.serve_forever, daemon=True)
         thread.start()
         try:
+            examples = powershell_examples(readme)
+            try:
+                actual = run_example(examples[0], server.server_port) if len(examples) == 1 else {}
+                valid = actual.get("status") == "healthy"
+            except (AttributeError, RuntimeError, ValueError, subprocess.TimeoutExpired):
+                valid = False
+            checks.append({"check": "README PowerShell health example", "passed": valid, "detail": ""})
             with urlopen(f"http://127.0.0.1:{server.server_port}/api/v1/health") as resp:
                 health = json.loads(resp.read().decode("utf-8"))
                 checks.append(
@@ -219,14 +259,17 @@ def verify_api_docs() -> dict:
         for name in openapi["components"]["schemas"]
     ]
 
+    reference_current = generate_api_docs.main(check=True) == 0
     passed = (
-        all(s["has_docstring"] and s["documented_in_sphinx"] and s["args_match"] for s in symbol_results)
+        reference_current
+        and all(s["has_docstring"] and s["documented_in_sphinx"] and s["args_match"] for s in symbol_results)
         and all(r["present"] for r in rest_checks)
         and all(s["present"] for s in schema_checks)
     )
     return {
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "status": "PASS" if passed else "FAIL",
+        "reference_matches_openapi": reference_current,
         "python_symbols_checked": len(symbol_results),
         "python_symbols": symbol_results,
         "rest_operations_checked": len(rest_checks),
@@ -250,6 +293,7 @@ def verify_user_guide() -> dict:
         "/api/v1/categories",
     ]
     terminology_ok = all(term in guide_text for term in required_terms)
+    examples = powershell_examples(guide_text)
 
     steps = []
     with TemporaryDirectory() as tmpdir:
@@ -281,23 +325,16 @@ def verify_user_guide() -> dict:
                 return json.loads(raw) if raw else None
 
         try:
+            if len(examples) != 5:
+                raise ValueError(f"Expected five HTTP examples, found {len(examples)}")
+            health = run_example(examples[0], server.server_port)
+            steps.append({"step": "Guide health command", "passed": health["status"] == "healthy"})
             # 1. Create custom category (SCN-01/05 setup)
-            cat = call("POST", "/categories", {"name": "Editorial"}, 201)
+            cat = run_example(examples[1], server.server_port)
             steps.append({"step": "Create category Editorial", "passed": cat["name"] == "Editorial"})
 
             # 2. Create reference with normalized tags and facet tag (SCN-01)
-            ref = call(
-                "POST",
-                "/references",
-                {
-                    "title": "Swiss Typography Grid",
-                    "url": "https://example.org/swiss-grid",
-                    "category": "Editorial",
-                    "tags": [" #Minimalism ", "style:swiss"],
-                    "notes": "Clean modular grid",
-                },
-                201,
-            )
+            ref = run_example(examples[2], server.server_port)
             steps.append(
                 {
                     "step": "Create reference with normalized + facet tags",
@@ -315,7 +352,7 @@ def verify_user_guide() -> dict:
             steps.append({"step": "Reject unsafe javascript: URL", "passed": err["code"] == "UNSAFE_URL_PROTOCOL"})
 
             # 4. Conjunctive filter + search (SCN-03/04/06)
-            found = call("GET", "/references?tags=minimalism,style:swiss&q=modular")
+            found = run_example(examples[3], server.server_port)
             steps.append(
                 {
                     "step": "AND tag filter + full-text search",
@@ -326,7 +363,8 @@ def verify_user_guide() -> dict:
             # 5. Collection N:M & ADD-001 rename (SCN-07/08)
             col = call("POST", "/collections", {"name": "Q4 Concept", "description": "Grid study"}, 201)
             call("POST", f"/collections/{col['id']}/references/{ref['id']}", expected=200)
-            renamed = call("PUT", f"/collections/{col['id']}", {"name": "Q4 Approved"})
+            rename_example = examples[4].replace("<id>", col["id"])
+            renamed = run_example(rename_example, server.server_port)
             steps.append(
                 {
                     "step": "Link reference and rename collection (ADD-001)",
@@ -343,6 +381,8 @@ def verify_user_guide() -> dict:
                     "passed": mig["affected_references_count"] == 1 and card["category"] == "General",
                 }
             )
+        except (AssertionError, KeyError, RuntimeError, TypeError, ValueError, subprocess.TimeoutExpired) as error:
+            steps.append({"step": "Documented scenario", "passed": False, "detail": str(error)})
         finally:
             server.shutdown()
             server.server_close()
@@ -410,6 +450,7 @@ def write_markdown_reports(readme_res: dict, api_res: dict, guide_res: dict) -> 
                 "| Крок сценарію | Статус |",
                 "|---|---|",
                 *[f"| {s['step']} | {'PASS' if s['passed'] else 'FAIL'} |" for s in guide_res["steps"]],
+                *[f"\n{s['detail']}" for s in guide_res["steps"] if "detail" in s],
                 "",
             ]
         ),

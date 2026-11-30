@@ -1,6 +1,7 @@
 {
-  "timestamp": "2026-11-30T17:18:51.373045+00:00",
+  "timestamp": "2026-11-30T21:15:57.243096+00:00",
   "status": "PASS",
+  "reference_matches_openapi": true,
   "python_symbols_checked": 43,
   "python_symbols": [
     {

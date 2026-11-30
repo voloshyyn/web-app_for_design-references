@@ -278,9 +278,7 @@ class Catalog:
         if not normalized_query:
             return list(self.references.values())
 
-        return [
-            ref for ref in self.references.values() if normalized_query.issubset(ref.tags)
-        ]
+        return [ref for ref in self.references.values() if normalized_query.issubset(ref.tags)]
 
     def search(self, query: str) -> List[Reference]:
         """Perform case-insensitive substring search across title, notes, and tags.
@@ -300,11 +298,7 @@ class Catalog:
 
         results = []
         for ref in self.references.values():
-            if (
-                q in ref.title.lower()
-                or q in ref.notes.lower()
-                or any(q in t for t in ref.tags)
-            ):
+            if q in ref.title.lower() or q in ref.notes.lower() or any(q in t for t in ref.tags):
                 results.append(ref)
         return results
 

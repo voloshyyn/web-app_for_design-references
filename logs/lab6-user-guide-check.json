@@ -1,8 +1,12 @@
 {
-  "timestamp": "2026-11-30T17:18:51.405096+00:00",
+  "timestamp": "2026-11-30T21:16:00.804975+00:00",
   "status": "PASS",
   "terminology_ok": true,
   "steps": [
+    {
+      "step": "Guide health command",
+      "passed": true
+    },
     {
       "step": "Create category Editorial",
       "passed": true

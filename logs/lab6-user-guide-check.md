@@ -5,6 +5,7 @@
 
 | Крок сценарію | Статус |
 |---|---|
+| Guide health command | PASS |
 | Create category Editorial | PASS |
 | Create reference with normalized + facet tags | PASS |
 | Reject unsafe javascript: URL | PASS |

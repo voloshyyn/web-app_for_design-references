@@ -48,6 +48,12 @@ CANONICAL_METHODS = {
     "src/api.py": ["problem", "create_app", "main"],
 }
 
+DOMAIN_TERMS = {
+    "Reference", "Category", "Collection", "Tag", "Facet Tag", "Note",
+    "Conjunctive Filtering (AND)", "Full-Text Search", "Search Space",
+    "URL Sanitization", "Fallback Reassignment",
+}
+
 
 def collect_symbols(py_path: Path) -> set[str]:
     """Extract top-level and class-scoped symbol names from a Python file."""
@@ -78,6 +84,8 @@ def extract_service_operations(service_path: Path) -> set[str]:
 def main() -> int:
     """Run glossary and OpenAPI identifier audit and export evidence reports."""
     glossary_text = (ROOT / "spec/glossary.md").read_text(encoding="utf-8")
+    glossary_terms = set(re.findall(r"^\|[^|]+\|\s*`([^`]+)`\s*\|", glossary_text, re.M))
+    missing_terms = sorted(DOMAIN_TERMS - glossary_terms)
     openapi = json.loads((ROOT / "spec/openapi.json").read_text(encoding="utf-8"))
 
     file_symbols = {
@@ -89,7 +97,7 @@ def main() -> int:
     entity_checks = []
     for name, (rel_path, kind) in CANONICAL_ENTITIES.items():
         present = name in file_symbols.get(rel_path, set())
-        in_glossary = (name in glossary_text) or kind in {"Class", "Exception"}
+        in_glossary = name in glossary_terms if name in DOMAIN_TERMS else None
         entity_checks.append(
             {
                 "symbol": name,
@@ -122,9 +130,9 @@ def main() -> int:
     missing_ops = sorted(openapi_ops - service_ops)
     extra_ops = sorted(service_ops - openapi_ops)
 
-    glossary_terms = re.findall(r"\|\s*\*\*[^*]+\*\*\s*\|\s*`([^`]+)`\s*\|", glossary_text)
     passed = (
-        all(c["present_in_code"] for c in entity_checks)
+        not missing_terms
+        and all(c["present_in_code"] for c in entity_checks)
         and all(c["present_in_code"] for c in method_checks)
         and not missing_ops
     )
@@ -132,7 +140,8 @@ def main() -> int:
     report = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "status": "PASS" if passed else "FAIL",
-        "glossary_terms_extracted": glossary_terms,
+        "glossary_terms_extracted": sorted(glossary_terms),
+        "missing_glossary_terms": missing_terms,
         "entities_checked": entity_checks,
         "methods_checked": method_checks,
         "openapi_operations_count": len(openapi_ops),
@@ -151,6 +160,7 @@ def main() -> int:
         f"- **Статус:** `{report['status']}`",
         f"- **Дата:** {report['timestamp']}",
         f"- **Термінів у `spec/glossary.md`:** {len(glossary_terms)}",
+        f"- **Відсутні терміни:** {', '.join(missing_terms) or '—'}",
         f"- **Операцій OpenAPI у `src/service.py`:** "
         f"{len(report['service_operations_matched'])}/{len(openapi_ops)}",
         "",

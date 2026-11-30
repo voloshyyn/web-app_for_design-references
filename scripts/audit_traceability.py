@@ -81,8 +81,25 @@ def main() -> int:
             if not val or val in {"-", "TODO", "TBD"}:
                 empty_cells.append({"req": row.get("ID вимоги", "?"), "column": col})
 
-    rtm_reqs = set(re.findall(r"REQ-(?:F|NF)-\d{3}", rtm_text))
-    rtm_acs = set(re.findall(r"AC-(?:F|NF)-\d{3}\.\d+", rtm_text))
+    row_ids = [row["ID вимоги"].strip("`") for row in rows]
+    rtm_reqs = set(row_ids)
+    invalid_ac_links = []
+    missing_tickets = []
+    backlog = (ROOT / "docs/sdd-backlog.md").read_text(encoding="utf-8")
+    tickets = set(re.findall(r"^\|\s*`([A-Z][A-Z0-9-]+)`\s*\|", backlog, re.M))
+    tickets.update(path.stem for path in (ROOT / "docs/tickets").glob("*.md"))
+    rtm_acs = set()
+    for row, req in zip(rows, row_ids):
+        linked = set(re.findall(r"AC-(?:F|NF)-\d{3}\.\d+", row["Критерій прийняття (AC)"]))
+        expected = {ac for ac in expected_acs if ac.rsplit(".", 1)[0] == req.replace("REQ-", "AC-")}
+        if linked != expected:
+            invalid_ac_links.append(req)
+        rtm_acs.update(linked)
+        ticket_ids = re.findall(r"`([^`]+)`", row["Тікет"])
+        ticket_ids = [ticket for ticket in ticket_ids if not ticket.endswith(".md")]
+        missing_tickets.extend(f"{req}: {ticket}" for ticket in set(ticket_ids) - tickets)
+        if not ticket_ids:
+            missing_tickets.append(req)
     missing_reqs = sorted(set(expected_reqs) - rtm_reqs)
     missing_acs = sorted(set(expected_acs) - rtm_acs)
     unknown_reqs = sorted(rtm_reqs - set(expected_reqs))
@@ -119,10 +136,13 @@ def main() -> int:
         if not (ROOT / rel).exists():
             missing_doc_files.append(rel)
 
-    missing_ops_in_rtm = sorted(op for op in openapi_ops if op not in rtm_text)
+    interface_refs = " ".join(row["Елемент інтерфейсу (API / межа UI)"] for row in rows)
+    missing_ops_in_rtm = sorted(op for op in openapi_ops if f"`{op}`" not in interface_refs)
 
     passed = (
-        len(rows) >= len(expected_reqs)
+        len(rows) == len(expected_reqs)
+        and not invalid_ac_links
+        and not missing_tickets
         and not empty_cells
         and not missing_reqs
         and not missing_acs
@@ -143,6 +163,8 @@ def main() -> int:
         "empty_cells": empty_cells,
         "missing_requirements": missing_reqs,
         "missing_acceptance_criteria": missing_acs,
+        "invalid_ac_links": invalid_ac_links,
+        "missing_tickets": sorted(missing_tickets),
         "unknown_requirements": unknown_reqs,
         "missing_test_references": missing_test_refs,
         "unmapped_tests": unmapped_tests,
@@ -175,6 +197,8 @@ def main() -> int:
         ("Порожні комірки", empty_cells),
         ("Відсутні REQ", missing_reqs),
         ("Відсутні AC", missing_acs),
+        ("Невідповідні зв’язки REQ → AC", invalid_ac_links),
+        ("Відсутні тікети", sorted(missing_tickets)),
         ("Невідомі REQ", unknown_reqs),
         ("Неіснуючі тести", missing_test_refs),
         ("Тести без вимог", unmapped_tests),

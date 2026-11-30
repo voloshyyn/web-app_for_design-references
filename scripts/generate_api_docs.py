@@ -21,7 +21,7 @@ def schema_summary(schema: dict, components: dict) -> str:
     return schema_type
 
 
-def main() -> int:
+def main(check: bool = False) -> int:
     """Generate Markdown REST API reference synchronized with spec/openapi.json."""
     spec = json.loads((ROOT / "spec/openapi.json").read_text(encoding="utf-8"))
     info = spec["info"]
@@ -128,7 +128,10 @@ def main() -> int:
         lines.append("")
 
     out_path = ROOT / "docs/api-reference.md"
-    out_path.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    content = "\n".join(lines).rstrip() + "\n"
+    if check:
+        return 0 if out_path.read_text(encoding="utf-8") == content else 1
+    out_path.write_text(content, encoding="utf-8")
     print(f"Generated {out_path} with {op_index} operations and {len(schemas)} schemas.")
     return 0
 

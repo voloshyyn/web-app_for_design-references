@@ -108,7 +108,7 @@ def validate_reference(body: dict, create: bool) -> None:
     text_field(body, "title", 255, required=create or "title" in body)
     text_field(body, "category")
     text_field(body, "notes")
-    for name in (("url", "image_url") if create else ("image_url",)):
+    for name in ("url", "image_url") if create else ("image_url",):
         text_field(body, name, required=name == "url", nullable=name == "image_url")
         value = body.get(name)
         if value is None:
@@ -129,8 +129,7 @@ def validate_reference(body: dict, create: bool) -> None:
         except ValueError as err:
             raise ApiError(400, "VALIDATION_FAILED", f"{name} is malformed.") from err
     if "tags" in body and (
-        not isinstance(body["tags"], list)
-        or any(not isinstance(t, str) for t in body["tags"])
+        not isinstance(body["tags"], list) or any(not isinstance(t, str) for t in body["tags"])
     ):
         invalid("tags must be an array of strings.")
 
@@ -263,9 +262,7 @@ class Service:
             self.catalog, self.descriptions = before
             raise
 
-    def dispatch(
-        self, operation: str, params: dict, query: dict, body: dict
-    ) -> tuple[int, object]:
+    def dispatch(self, operation: str, params: dict, query: dict, body: dict) -> tuple[int, object]:
         """Route a validated OpenAPI ``operationId`` to its domain/application handler.
 
         Args:
@@ -307,8 +304,7 @@ class Service:
             refs = [
                 r
                 for r in refs
-                if r.id in matches
-                and ("category" not in query or r.category == query["category"])
+                if r.id in matches and ("category" not in query or r.category == query["category"])
             ]
             return 200, {
                 "items": [reference_dto(r) for r in refs[offset : offset + limit]],

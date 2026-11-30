@@ -1,4 +1,4 @@
-"""Generate Lab 6 verification summary, Markdown/PDF/DOCX reports, and form upload PDFs."""
+"""Generate the Lab 6 verification summary, Markdown report, and form upload PDFs."""
 from datetime import datetime, timezone
 from html.parser import HTMLParser
 import importlib
@@ -209,10 +209,12 @@ def build_verification_summary() -> dict:
         and faults.get("status") == "PASS"
     )
 
+    human_validation = (ROOT / "docs/lab6-human-validation.md").read_text(encoding="utf-8")
+    human_approved = "рішення `FINAL-GATE`:** **GO**" in human_validation
     summary = {
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "status": "PASS" if all_passed else "FAIL",
-        "final_gate": "GO" if all_passed else "REVISE",
+        "final_gate": "GO" if all_passed and human_approved else "REVISE",
         "lint_before_count": before_count,
         "lint_after_count": after_count,
         "glossary_status": glossary.get("status"),
@@ -284,9 +286,9 @@ def main() -> int:
 5. Посібник користувача (сценарії SCN-01..SCN-08 включно з ADD-001): docs/user-guide.md
 
 Результати автоматизованої перевірки (scripts/verify_lab6_docs.py):
-- Перевірка README у чистому середовищі: {readme_check.get('status')} (CLI --help, smoke-тести, запуск сервера й /health)
+- Перевірка README у контрольованому середовищі: {readme_check.get('status')} (CLI --help, smoke-тести, запуск сервера й команда /health з README)
 - Перевірка API-документації проти коду та OpenAPI: {api_check.get('status')} (перевірено {api_check.get('python_symbols_checked')} Python-символів, {api_check.get('rest_operations_checked')} REST-операцій, {api_check.get('schemas_checked')} схем)
-- Перевірка посібника користувача проти живого HTTP API: {guide_check.get('status')} (усі 6 наскрізних HTTP-кроків)""",
+- Перевірка посібника користувача проти живого HTTP API: {guide_check.get('status')} ({len(guide_check.get('steps', []))} перевірок, зокрема виконання прикладів PowerShell із посібника)""",
         ),
         (
             "3. Завершена матриця простежуваності та автоматичний аудит RTM",
@@ -320,7 +322,7 @@ def main() -> int:
 
     md_path = ROOT / "docs/lab6-report.md"
     md_path.write_text(
-        "\n\n---\n\n".join(f"# {title}\n\n{body}" for title, body in sections) + "\n",
+        "\n\n---\n\n".join(f"# {title}\n\n{body.rstrip()}" for title, body in sections) + "\n",
         encoding="utf-8",
     )
 
@@ -339,7 +341,7 @@ def main() -> int:
     print(f"Generated: {tags_pdf}")
     print(f"Generated: {sphinx_pdf}")
     print(f"Lab 6 verification: {summary['status']} | FINAL-GATE: {summary['final_gate']}")
-    return 0 if summary["status"] == "PASS" else 1
+    return 0 if summary["final_gate"] == "GO" else 1
 
 
 if __name__ == "__main__":

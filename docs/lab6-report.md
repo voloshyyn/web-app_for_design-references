@@ -35,9 +35,9 @@
 5. Посібник користувача (сценарії SCN-01..SCN-08 включно з ADD-001): docs/user-guide.md
 
 Результати автоматизованої перевірки (scripts/verify_lab6_docs.py):
-- Перевірка README у чистому середовищі: PASS (CLI --help, smoke-тести, запуск сервера й /health)
+- Перевірка README у контрольованому середовищі: PASS (CLI --help, smoke-тести, запуск сервера й команда /health з README)
 - Перевірка API-документації проти коду та OpenAPI: PASS (перевірено 43 Python-символів, 16 REST-операцій, 14 схем)
-- Перевірка посібника користувача проти живого HTTP API: PASS (усі 6 наскрізних HTTP-кроків)
+- Перевірка посібника користувача проти живого HTTP API: PASS (7 перевірок, зокрема виконання прикладів PowerShell із посібника)
 
 ---
 
@@ -88,14 +88,13 @@
 - **Операції OpenAPI (`spec/openapi.json` v1.1.0):** **16/16** (`listReferences`, `createReference`, `getReferenceById`, `updateReference`, `deleteReference`, `listCollections`, `createCollection`, `getCollectionById`, `updateCollection`, `deleteCollection`, `addReferenceToCollection`, `removeReferenceFromCollection`, `listCategories`, `createCategory`, `deleteCategory`, `getHealthStatus`).
 - **Задокументовані межі:** `REQ-F-007` (візуальна HTML-картка) та `REQ-NF-002` (UX «до 3 кліків») чесно позначені як такі, що потребують окремого фронтенд-клієнта поза серверним обсягом API.
 
-
 ---
 
 # 4. Фінальна верифікація, валідація та рішення FINAL-GATE
 
 Результати тестів (.\lab5.ps1 test / audit):
 .....................................................                    [100%]
-53 passed in 21.84s
+53 passed in 22.78s
 Покриття моделей (src/models.py): 98.00% (поріг >= 95%)
 Загальне покриття src: 95.59%
 Контроль вимкнення операцій: PASS (9/9 перевірок)
@@ -131,8 +130,10 @@
 3. **Результат людської валідації та рішення `FINAL-GATE`:** **GO** (закриття навчального SDD-циклу в затверджених серверних межах згідно з вибором користувача від 2026-11-30).
 
 
+
 Рішення FINAL-GATE: GO (logs/lab6-final-gate.md).
 Історія комітів:
+f3560d0 docs: complete lab6 — coding convention, Sphinx autodoc, RTM audit, FINAL-GATE GO
 2cf24e2 gate: finalize lab5 human approval baseline before lab6
 1045c2f docs: record delegated validation and deliver corrected lab5 protocol
 83c0542 fix: close audit defects and verify delegated acceptance with reproducible evidence
@@ -142,7 +143,6 @@ fa99b25 refactor: share collection validation and automate contract regression c
 3e91a49 feat: implement ADD-001 collection rename preserving associations
 6a34f6b test: record eight failing ADD-001 acceptance tests before implementation
 1b9e1e8 spec: define ADD-001 collection rename and preserve baseline contract
-2029c75 refactor: centralize problem responses without changing API behavior
 
 ---
 
@@ -217,4 +217,3 @@ fa99b25 refactor: share collection validation and automate contract regression c
 2. Опис тегів документації програмного коду: `output/pdf/lab6-docstring-tags.pdf` (вихідний Markdown: `docs/docstring-tags-spec.md`)
 3. Документація від генератора автодокументації (Sphinx): `output/pdf/lab6-autodoc-sphinx.pdf` (або `output/autodoc/lab6-autodoc-sphinx.html` / `output/autodoc/lab6-autodoc-sphinx.zip`)
 4. Файли коду, оформлені за конвенцією: `output/lab6-src-formatted.zip`
-
