@@ -1,0 +1,31 @@
+{
+  "timestamp": "2026-11-30T17:18:51.405096+00:00",
+  "status": "PASS",
+  "terminology_ok": true,
+  "steps": [
+    {
+      "step": "Create category Editorial",
+      "passed": true
+    },
+    {
+      "step": "Create reference with normalized + facet tags",
+      "passed": true
+    },
+    {
+      "step": "Reject unsafe javascript: URL",
+      "passed": true
+    },
+    {
+      "step": "AND tag filter + full-text search",
+      "passed": true
+    },
+    {
+      "step": "Link reference and rename collection (ADD-001)",
+      "passed": true
+    },
+    {
+      "step": "Category deletion fallback to General",
+      "passed": true
+    }
+  ]
+}

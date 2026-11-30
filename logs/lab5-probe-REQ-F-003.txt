@@ -2,7 +2,7 @@ F                                                                        [100%]
 ================================== FAILURES ===================================
 ______________________________ test_collections _______________________________
 
-api = <function api.<locals>.call at 0x0000023860745440>
+api = <function api.<locals>.call at 0x0000015A1E013240>
 
     def test_collections(api):
         """SCN-07: N:M, idempotent link, unlink and cascade cleanup."""
@@ -22,7 +22,7 @@ tests\test_api.py:160:
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 method = 'POST'
-path = '/collections/73f147826eee4f1d88ad105f33224e59/references/d24e633d0a6a475fb90382f247b9e526'
+path = '/collections/215fa029a66348bea08c7e70b5580856/references/883344ce149d49c8964e834845c7d53e'
 body = None, status = 200, template = '/collections/{id}/references/{ref_id}'
 raw = None
 
@@ -37,11 +37,11 @@ raw = None
         with response:
             payload = response.read()
 >           assert response.status == status, payload
-E           AssertionError: b'{"type": "about:blank", "title": "Not Implemented", "status": 501, "detail": "Audit fault injection", "code": "INJEC...0:00", "instance": "/api/v1/collections/73f147826eee4f1d88ad105f33224e59/references/d24e633d0a6a475fb90382f247b9e526"}'
+E           AssertionError: b'{"type": "about:blank", "title": "Not Implemented", "status": 501, "detail": "Audit fault injection", "code": "INJEC...0:00", "instance": "/api/v1/collections/215fa029a66348bea08c7e70b5580856/references/883344ce149d49c8964e834845c7d53e"}'
 E           assert 501 == 200
 E            +  where 501 = <HTTPError 501: 'Not Implemented'>.status
 
 tests\test_api.py:51: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_api.py::test_collections - AssertionError: b'{"type": "abou...
-1 failed in 0.71s
+1 failed in 0.72s

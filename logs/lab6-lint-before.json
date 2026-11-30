@@ -1,0 +1,1795 @@
+﻿[
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 42,
+      "row": 15
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import argparse\nimport json\nimport re\nimport time\nfrom http import HTTPStatus\nfrom pathlib import Path\nfrom threading import RLock\nfrom urllib.parse import parse_qs\nfrom uuid import uuid4\nfrom wsgiref.simple_server import make_server\n\nfrom src.audit import Audit, timestamp\nfrom src.repository import Repository\nfrom src.service import ApiError, Service\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 17
+          },
+          "location": {
+            "column": 1,
+            "row": 2
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 2
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 2,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "D101",
+    "end_location": {
+      "column": 18,
+      "row": 26
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": null,
+    "location": {
+      "column": 7,
+      "row": 26
+    },
+    "message": "Missing docstring in public class",
+    "name": "undocumented-public-class",
+    "noqa_row": 26,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-class"
+  },
+  {
+    "cell": null,
+    "code": "D107",
+    "end_location": {
+      "column": 17,
+      "row": 27
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 27
+    },
+    "message": "Missing docstring in `__init__`",
+    "name": "undocumented-public-init",
+    "noqa_row": 27,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-init"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 104,
+      "row": 39
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": null,
+    "location": {
+      "column": 101,
+      "row": 39
+    },
+    "message": "Line too long (103 > 100)",
+    "name": "line-too-long",
+    "noqa_row": 39,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "D102",
+    "end_location": {
+      "column": 17,
+      "row": 42
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 42
+    },
+    "message": "Missing docstring in public method",
+    "name": "undocumented-public-method",
+    "noqa_row": 42,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-method"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 95,
+      "row": 53
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": null,
+    "location": {
+      "column": 21,
+      "row": 53
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 53,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "B904",
+    "end_location": {
+      "column": 104,
+      "row": 70
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": null,
+    "location": {
+      "column": 25,
+      "row": 70
+    },
+    "message": "Within an `except` clause, raise exceptions with `raise ... from err` or `raise ... from None` to distinguish them from errors in exception handling",
+    "name": "raise-without-from-inside-except",
+    "noqa_row": 70,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/raise-without-from-inside-except"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 104,
+      "row": 70
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": null,
+    "location": {
+      "column": 101,
+      "row": 70
+    },
+    "message": "Line too long (103 > 100)",
+    "name": "line-too-long",
+    "noqa_row": 70,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 120,
+      "row": 71
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": null,
+    "location": {
+      "column": 101,
+      "row": 71
+    },
+    "message": "Line too long (119 > 100)",
+    "name": "line-too-long",
+    "noqa_row": 71,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 102,
+      "row": 83
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": null,
+    "location": {
+      "column": 101,
+      "row": 83
+    },
+    "message": "Line too long (101 > 100)",
+    "name": "line-too-long",
+    "noqa_row": 83,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 102,
+      "row": 84
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": null,
+    "location": {
+      "column": 101,
+      "row": 84
+    },
+    "message": "Line too long (101 > 100)",
+    "name": "line-too-long",
+    "noqa_row": 84,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "D103",
+    "end_location": {
+      "column": 15,
+      "row": 92
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 92
+    },
+    "message": "Missing docstring in public function",
+    "name": "undocumented-public-function",
+    "noqa_row": 92,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-function"
+  },
+  {
+    "cell": null,
+    "code": "D103",
+    "end_location": {
+      "column": 9,
+      "row": 96
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\api.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 96
+    },
+    "message": "Missing docstring in public function",
+    "name": "undocumented-public-function",
+    "noqa_row": 96,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-function"
+  },
+  {
+    "cell": null,
+    "code": "D103",
+    "end_location": {
+      "column": 14,
+      "row": 8
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\audit.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 8
+    },
+    "message": "Missing docstring in public function",
+    "name": "undocumented-public-function",
+    "noqa_row": 8,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-function"
+  },
+  {
+    "cell": null,
+    "code": "D101",
+    "end_location": {
+      "column": 12,
+      "row": 12
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\audit.py",
+    "fix": null,
+    "location": {
+      "column": 7,
+      "row": 12
+    },
+    "message": "Missing docstring in public class",
+    "name": "undocumented-public-class",
+    "noqa_row": 12,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-class"
+  },
+  {
+    "cell": null,
+    "code": "D107",
+    "end_location": {
+      "column": 17,
+      "row": 13
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\audit.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 13
+    },
+    "message": "Missing docstring in `__init__`",
+    "name": "undocumented-public-init",
+    "noqa_row": 13,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-init"
+  },
+  {
+    "cell": null,
+    "code": "D102",
+    "end_location": {
+      "column": 14,
+      "row": 18
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\audit.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 18
+    },
+    "message": "Missing docstring in public method",
+    "name": "undocumented-public-method",
+    "noqa_row": 18,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-method"
+  },
+  {
+    "cell": null,
+    "code": "D205",
+    "end_location": {
+      "column": 4,
+      "row": 5
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "1 blank line required between summary line and description",
+    "name": "missing-blank-line-after-summary",
+    "noqa_row": 5,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/missing-blank-line-after-summary"
+  },
+  {
+    "cell": null,
+    "code": "D212",
+    "end_location": {
+      "column": 4,
+      "row": 5
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 2
+          },
+          "location": {
+            "column": 4,
+            "row": 1
+          }
+        }
+      ],
+      "message": "Remove whitespace after opening quotes"
+    },
+    "location": {
+      "column": 1,
+      "row": 1
+    },
+    "message": "Multi-line docstring summary should start at the first line",
+    "name": "multi-line-summary-first-line",
+    "noqa_row": 5,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-line-summary-first-line"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 10,
+      "row": 9
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "import re\r\nfrom dataclasses import dataclass, field\r\nfrom datetime import datetime\r\nfrom typing import Dict, List, Optional, Set\r\n\r\n\r\n",
+          "end_location": {
+            "column": 1,
+            "row": 12
+          },
+          "location": {
+            "column": 1,
+            "row": 6
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 6
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 6,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "F401",
+    "end_location": {
+      "column": 10,
+      "row": 9
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 1,
+            "row": 10
+          },
+          "location": {
+            "column": 1,
+            "row": 9
+          }
+        }
+      ],
+      "message": "Remove unused import: `re`"
+    },
+    "location": {
+      "column": 8,
+      "row": 9
+    },
+    "message": "`re` imported but unused",
+    "name": "unused-import",
+    "noqa_row": 9,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unused-import"
+  },
+  {
+    "cell": null,
+    "code": "D205",
+    "end_location": {
+      "column": 8,
+      "row": 22
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 19
+    },
+    "message": "1 blank line required between summary line and description",
+    "name": "missing-blank-line-after-summary",
+    "noqa_row": 22,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/missing-blank-line-after-summary"
+  },
+  {
+    "cell": null,
+    "code": "D212",
+    "end_location": {
+      "column": 8,
+      "row": 22
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 5,
+            "row": 20
+          },
+          "location": {
+            "column": 8,
+            "row": 19
+          }
+        }
+      ],
+      "message": "Remove whitespace after opening quotes"
+    },
+    "location": {
+      "column": 5,
+      "row": 19
+    },
+    "message": "Multi-line docstring summary should start at the first line",
+    "name": "multi-line-summary-first-line",
+    "noqa_row": 22,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-line-summary-first-line"
+  },
+  {
+    "cell": null,
+    "code": "D105",
+    "end_location": {
+      "column": 22,
+      "row": 33
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 33
+    },
+    "message": "Missing docstring in magic method",
+    "name": "undocumented-magic-method",
+    "noqa_row": 33,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-magic-method"
+  },
+  {
+    "cell": null,
+    "code": "D205",
+    "end_location": {
+      "column": 12,
+      "row": 50
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 47
+    },
+    "message": "1 blank line required between summary line and description",
+    "name": "missing-blank-line-after-summary",
+    "noqa_row": 50,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/missing-blank-line-after-summary"
+  },
+  {
+    "cell": null,
+    "code": "D212",
+    "end_location": {
+      "column": 12,
+      "row": 50
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 9,
+            "row": 48
+          },
+          "location": {
+            "column": 12,
+            "row": 47
+          }
+        }
+      ],
+      "message": "Remove whitespace after opening quotes"
+    },
+    "location": {
+      "column": 9,
+      "row": 47
+    },
+    "message": "Multi-line docstring summary should start at the first line",
+    "name": "multi-line-summary-first-line",
+    "noqa_row": 50,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-line-summary-first-line"
+  },
+  {
+    "cell": null,
+    "code": "W293",
+    "end_location": {
+      "column": 9,
+      "row": 53
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 9,
+            "row": 53
+          },
+          "location": {
+            "column": 1,
+            "row": 53
+          }
+        }
+      ],
+      "message": "Remove whitespace from blank line"
+    },
+    "location": {
+      "column": 1,
+      "row": 53
+    },
+    "message": "Blank line contains whitespace",
+    "name": "blank-line-with-whitespace",
+    "noqa_row": 53,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blank-line-with-whitespace"
+  },
+  {
+    "cell": null,
+    "code": "W293",
+    "end_location": {
+      "column": 9,
+      "row": 56
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 9,
+            "row": 56
+          },
+          "location": {
+            "column": 1,
+            "row": 56
+          }
+        }
+      ],
+      "message": "Remove whitespace from blank line"
+    },
+    "location": {
+      "column": 1,
+      "row": 56
+    },
+    "message": "Blank line contains whitespace",
+    "name": "blank-line-with-whitespace",
+    "noqa_row": 56,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blank-line-with-whitespace"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 102,
+      "row": 59
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 101,
+      "row": 59
+    },
+    "message": "Line too long (101 > 100)",
+    "name": "line-too-long",
+    "noqa_row": 59,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "W293",
+    "end_location": {
+      "column": 9,
+      "row": 60
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 9,
+            "row": 60
+          },
+          "location": {
+            "column": 1,
+            "row": 60
+          }
+        }
+      ],
+      "message": "Remove whitespace from blank line"
+    },
+    "location": {
+      "column": 1,
+      "row": 60
+    },
+    "message": "Blank line contains whitespace",
+    "name": "blank-line-with-whitespace",
+    "noqa_row": 60,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blank-line-with-whitespace"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 112,
+      "row": 64
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 101,
+      "row": 64
+    },
+    "message": "Line too long (111 > 100)",
+    "name": "line-too-long",
+    "noqa_row": 64,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "D205",
+    "end_location": {
+      "column": 12,
+      "row": 81
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 78
+    },
+    "message": "1 blank line required between summary line and description",
+    "name": "missing-blank-line-after-summary",
+    "noqa_row": 81,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/missing-blank-line-after-summary"
+  },
+  {
+    "cell": null,
+    "code": "D212",
+    "end_location": {
+      "column": 12,
+      "row": 81
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 9,
+            "row": 79
+          },
+          "location": {
+            "column": 12,
+            "row": 78
+          }
+        }
+      ],
+      "message": "Remove whitespace after opening quotes"
+    },
+    "location": {
+      "column": 9,
+      "row": 78
+    },
+    "message": "Multi-line docstring summary should start at the first line",
+    "name": "multi-line-summary-first-line",
+    "noqa_row": 81,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-line-summary-first-line"
+  },
+  {
+    "cell": null,
+    "code": "D205",
+    "end_location": {
+      "column": 12,
+      "row": 89
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 86
+    },
+    "message": "1 blank line required between summary line and description",
+    "name": "missing-blank-line-after-summary",
+    "noqa_row": 89,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/missing-blank-line-after-summary"
+  },
+  {
+    "cell": null,
+    "code": "D212",
+    "end_location": {
+      "column": 12,
+      "row": 89
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 9,
+            "row": 87
+          },
+          "location": {
+            "column": 12,
+            "row": 86
+          }
+        }
+      ],
+      "message": "Remove whitespace after opening quotes"
+    },
+    "location": {
+      "column": 9,
+      "row": 86
+    },
+    "message": "Multi-line docstring summary should start at the first line",
+    "name": "multi-line-summary-first-line",
+    "noqa_row": 89,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-line-summary-first-line"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 104,
+      "row": 87
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 101,
+      "row": 87
+    },
+    "message": "Line too long (103 > 100)",
+    "name": "line-too-long",
+    "noqa_row": 89,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "W293",
+    "end_location": {
+      "column": 9,
+      "row": 94
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 9,
+            "row": 94
+          },
+          "location": {
+            "column": 1,
+            "row": 94
+          }
+        }
+      ],
+      "message": "Remove whitespace from blank line"
+    },
+    "location": {
+      "column": 1,
+      "row": 94
+    },
+    "message": "Blank line contains whitespace",
+    "name": "blank-line-with-whitespace",
+    "noqa_row": 94,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blank-line-with-whitespace"
+  },
+  {
+    "cell": null,
+    "code": "D205",
+    "end_location": {
+      "column": 8,
+      "row": 104
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 101
+    },
+    "message": "1 blank line required between summary line and description",
+    "name": "missing-blank-line-after-summary",
+    "noqa_row": 104,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/missing-blank-line-after-summary"
+  },
+  {
+    "cell": null,
+    "code": "D212",
+    "end_location": {
+      "column": 8,
+      "row": 104
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 5,
+            "row": 102
+          },
+          "location": {
+            "column": 8,
+            "row": 101
+          }
+        }
+      ],
+      "message": "Remove whitespace after opening quotes"
+    },
+    "location": {
+      "column": 5,
+      "row": 101
+    },
+    "message": "Multi-line docstring summary should start at the first line",
+    "name": "multi-line-summary-first-line",
+    "noqa_row": 104,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-line-summary-first-line"
+  },
+  {
+    "cell": null,
+    "code": "D102",
+    "end_location": {
+      "column": 22,
+      "row": 109
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 109
+    },
+    "message": "Missing docstring in public method",
+    "name": "undocumented-public-method",
+    "noqa_row": 109,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-method"
+  },
+  {
+    "cell": null,
+    "code": "D102",
+    "end_location": {
+      "column": 25,
+      "row": 112
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 112
+    },
+    "message": "Missing docstring in public method",
+    "name": "undocumented-public-method",
+    "noqa_row": 112,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-method"
+  },
+  {
+    "cell": null,
+    "code": "D205",
+    "end_location": {
+      "column": 8,
+      "row": 120
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 117
+    },
+    "message": "1 blank line required between summary line and description",
+    "name": "missing-blank-line-after-summary",
+    "noqa_row": 120,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/missing-blank-line-after-summary"
+  },
+  {
+    "cell": null,
+    "code": "D212",
+    "end_location": {
+      "column": 8,
+      "row": 120
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 5,
+            "row": 118
+          },
+          "location": {
+            "column": 8,
+            "row": 117
+          }
+        }
+      ],
+      "message": "Remove whitespace after opening quotes"
+    },
+    "location": {
+      "column": 5,
+      "row": 117
+    },
+    "message": "Multi-line docstring summary should start at the first line",
+    "name": "multi-line-summary-first-line",
+    "noqa_row": 120,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-line-summary-first-line"
+  },
+  {
+    "cell": null,
+    "code": "D107",
+    "end_location": {
+      "column": 17,
+      "row": 121
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 121
+    },
+    "message": "Missing docstring in `__init__`",
+    "name": "undocumented-public-init",
+    "noqa_row": 121,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-init"
+  },
+  {
+    "cell": null,
+    "code": "D205",
+    "end_location": {
+      "column": 12,
+      "row": 145
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 142
+    },
+    "message": "1 blank line required between summary line and description",
+    "name": "missing-blank-line-after-summary",
+    "noqa_row": 145,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/missing-blank-line-after-summary"
+  },
+  {
+    "cell": null,
+    "code": "D212",
+    "end_location": {
+      "column": 12,
+      "row": 145
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 9,
+            "row": 143
+          },
+          "location": {
+            "column": 12,
+            "row": 142
+          }
+        }
+      ],
+      "message": "Remove whitespace after opening quotes"
+    },
+    "location": {
+      "column": 9,
+      "row": 142
+    },
+    "message": "Multi-line docstring summary should start at the first line",
+    "name": "multi-line-summary-first-line",
+    "noqa_row": 145,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-line-summary-first-line"
+  },
+  {
+    "cell": null,
+    "code": "W293",
+    "end_location": {
+      "column": 9,
+      "row": 148
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 9,
+            "row": 148
+          },
+          "location": {
+            "column": 1,
+            "row": 148
+          }
+        }
+      ],
+      "message": "Remove whitespace from blank line"
+    },
+    "location": {
+      "column": 1,
+      "row": 148
+    },
+    "message": "Blank line contains whitespace",
+    "name": "blank-line-with-whitespace",
+    "noqa_row": 148,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blank-line-with-whitespace"
+  },
+  {
+    "cell": null,
+    "code": "D212",
+    "end_location": {
+      "column": 12,
+      "row": 161
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 9,
+            "row": 160
+          },
+          "location": {
+            "column": 12,
+            "row": 159
+          }
+        }
+      ],
+      "message": "Remove whitespace after opening quotes"
+    },
+    "location": {
+      "column": 9,
+      "row": 159
+    },
+    "message": "Multi-line docstring summary should start at the first line",
+    "name": "multi-line-summary-first-line",
+    "noqa_row": 161,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-line-summary-first-line"
+  },
+  {
+    "cell": null,
+    "code": "D200",
+    "end_location": {
+      "column": 12,
+      "row": 161
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "unsafe",
+      "edits": [
+        {
+          "content": "\"\"\"Case-insensitive full-text search across title, notes, and tags (REQ-F-006, AC-F-006.1).\"\"\"",
+          "end_location": {
+            "column": 12,
+            "row": 161
+          },
+          "location": {
+            "column": 9,
+            "row": 159
+          }
+        }
+      ],
+      "message": "Reformat to one line"
+    },
+    "location": {
+      "column": 9,
+      "row": 159
+    },
+    "message": "One-line docstring should fit on one line",
+    "name": "unnecessary-multiline-docstring",
+    "noqa_row": 161,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unnecessary-multiline-docstring"
+  },
+  {
+    "cell": null,
+    "code": "W291",
+    "end_location": {
+      "column": 43,
+      "row": 168
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 43,
+            "row": 168
+          },
+          "location": {
+            "column": 42,
+            "row": 168
+          }
+        }
+      ],
+      "message": "Remove trailing whitespace"
+    },
+    "location": {
+      "column": 42,
+      "row": 168
+    },
+    "message": "Trailing whitespace",
+    "name": "trailing-whitespace",
+    "noqa_row": 168,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/trailing-whitespace"
+  },
+  {
+    "cell": null,
+    "code": "W291",
+    "end_location": {
+      "column": 43,
+      "row": 169
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 43,
+            "row": 169
+          },
+          "location": {
+            "column": 42,
+            "row": 169
+          }
+        }
+      ],
+      "message": "Remove trailing whitespace"
+    },
+    "location": {
+      "column": 42,
+      "row": 169
+    },
+    "message": "Trailing whitespace",
+    "name": "trailing-whitespace",
+    "noqa_row": 169,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/trailing-whitespace"
+  },
+  {
+    "cell": null,
+    "code": "D205",
+    "end_location": {
+      "column": 12,
+      "row": 178
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 175
+    },
+    "message": "1 blank line required between summary line and description",
+    "name": "missing-blank-line-after-summary",
+    "noqa_row": 178,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/missing-blank-line-after-summary"
+  },
+  {
+    "cell": null,
+    "code": "D212",
+    "end_location": {
+      "column": 12,
+      "row": 178
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 9,
+            "row": 176
+          },
+          "location": {
+            "column": 12,
+            "row": 175
+          }
+        }
+      ],
+      "message": "Remove whitespace after opening quotes"
+    },
+    "location": {
+      "column": 9,
+      "row": 175
+    },
+    "message": "Multi-line docstring summary should start at the first line",
+    "name": "multi-line-summary-first-line",
+    "noqa_row": 178,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/multi-line-summary-first-line"
+  },
+  {
+    "cell": null,
+    "code": "W293",
+    "end_location": {
+      "column": 9,
+      "row": 181
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\models.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "",
+          "end_location": {
+            "column": 9,
+            "row": 181
+          },
+          "location": {
+            "column": 1,
+            "row": 181
+          }
+        }
+      ],
+      "message": "Remove whitespace from blank line"
+    },
+    "location": {
+      "column": 1,
+      "row": 181
+    },
+    "message": "Blank line contains whitespace",
+    "name": "blank-line-with-whitespace",
+    "noqa_row": 181,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/blank-line-with-whitespace"
+  },
+  {
+    "cell": null,
+    "code": "D103",
+    "end_location": {
+      "column": 18,
+      "row": 12
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\repository.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 12
+    },
+    "message": "Missing docstring in public function",
+    "name": "undocumented-public-function",
+    "noqa_row": 12,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-function"
+  },
+  {
+    "cell": null,
+    "code": "D101",
+    "end_location": {
+      "column": 17,
+      "row": 19
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\repository.py",
+    "fix": null,
+    "location": {
+      "column": 7,
+      "row": 19
+    },
+    "message": "Missing docstring in public class",
+    "name": "undocumented-public-class",
+    "noqa_row": 19,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-class"
+  },
+  {
+    "cell": null,
+    "code": "D107",
+    "end_location": {
+      "column": 17,
+      "row": 20
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\repository.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 20
+    },
+    "message": "Missing docstring in `__init__`",
+    "name": "undocumented-public-init",
+    "noqa_row": 20,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-init"
+  },
+  {
+    "cell": null,
+    "code": "D102",
+    "end_location": {
+      "column": 13,
+      "row": 23
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\repository.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 23
+    },
+    "message": "Missing docstring in public method",
+    "name": "undocumented-public-method",
+    "noqa_row": 23,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-method"
+  },
+  {
+    "cell": null,
+    "code": "D102",
+    "end_location": {
+      "column": 13,
+      "row": 38
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\repository.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 38
+    },
+    "message": "Missing docstring in public method",
+    "name": "undocumented-public-method",
+    "noqa_row": 38,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-method"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 109,
+      "row": 43
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\repository.py",
+    "fix": null,
+    "location": {
+      "column": 101,
+      "row": 43
+    },
+    "message": "Line too long (108 > 100)",
+    "name": "line-too-long",
+    "noqa_row": 43,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "I001",
+    "end_location": {
+      "column": 32,
+      "row": 9
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": {
+      "applicability": "safe",
+      "edits": [
+        {
+          "content": "from copy import deepcopy\nfrom datetime import datetime, timezone\nfrom urllib.parse import urlsplit\nfrom uuid import uuid4\n\nfrom src.audit import timestamp\nfrom src.models import Collection, Reference\nfrom src.repository import reference_dto\n\n\n",
+          "end_location": {
+            "column": 1,
+            "row": 12
+          },
+          "location": {
+            "column": 1,
+            "row": 2
+          }
+        }
+      ],
+      "message": "Organize imports"
+    },
+    "location": {
+      "column": 1,
+      "row": 2
+    },
+    "message": "Import block is un-sorted or un-formatted",
+    "name": "unsorted-imports",
+    "noqa_row": 2,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/unsorted-imports"
+  },
+  {
+    "cell": null,
+    "code": "D101",
+    "end_location": {
+      "column": 15,
+      "row": 12
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 7,
+      "row": 12
+    },
+    "message": "Missing docstring in public class",
+    "name": "undocumented-public-class",
+    "noqa_row": 12,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-class"
+  },
+  {
+    "cell": null,
+    "code": "D107",
+    "end_location": {
+      "column": 17,
+      "row": 13
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 13
+    },
+    "message": "Missing docstring in `__init__`",
+    "name": "undocumented-public-init",
+    "noqa_row": 13,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-init"
+  },
+  {
+    "cell": null,
+    "code": "D103",
+    "end_location": {
+      "column": 12,
+      "row": 18
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 18
+    },
+    "message": "Missing docstring in public function",
+    "name": "undocumented-public-function",
+    "noqa_row": 18,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-function"
+  },
+  {
+    "cell": null,
+    "code": "D103",
+    "end_location": {
+      "column": 15,
+      "row": 22
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 22
+    },
+    "message": "Missing docstring in public function",
+    "name": "undocumented-public-function",
+    "noqa_row": 22,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-function"
+  },
+  {
+    "cell": null,
+    "code": "D103",
+    "end_location": {
+      "column": 23,
+      "row": 38
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 5,
+      "row": 38
+    },
+    "message": "Missing docstring in public function",
+    "name": "undocumented-public-function",
+    "noqa_row": 38,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-function"
+  },
+  {
+    "cell": null,
+    "code": "B018",
+    "end_location": {
+      "column": 24,
+      "row": 55
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 13,
+      "row": 55
+    },
+    "message": "Found useless expression. Either assign it to a variable or remove it.",
+    "name": "useless-expression",
+    "noqa_row": 55,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/useless-expression"
+  },
+  {
+    "cell": null,
+    "code": "D101",
+    "end_location": {
+      "column": 14,
+      "row": 69
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 7,
+      "row": 69
+    },
+    "message": "Missing docstring in public class",
+    "name": "undocumented-public-class",
+    "noqa_row": 69,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-class"
+  },
+  {
+    "cell": null,
+    "code": "D107",
+    "end_location": {
+      "column": 17,
+      "row": 70
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 70
+    },
+    "message": "Missing docstring in `__init__`",
+    "name": "undocumented-public-init",
+    "noqa_row": 70,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-init"
+  },
+  {
+    "cell": null,
+    "code": "D102",
+    "end_location": {
+      "column": 19,
+      "row": 75
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 75
+    },
+    "message": "Missing docstring in public method",
+    "name": "undocumented-public-method",
+    "noqa_row": 75,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-method"
+  },
+  {
+    "cell": null,
+    "code": "D102",
+    "end_location": {
+      "column": 12,
+      "row": 83
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 83
+    },
+    "message": "Missing docstring in public method",
+    "name": "undocumented-public-method",
+    "noqa_row": 83,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-method"
+  },
+  {
+    "cell": null,
+    "code": "D102",
+    "end_location": {
+      "column": 16,
+      "row": 88
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 88
+    },
+    "message": "Missing docstring in public method",
+    "name": "undocumented-public-method",
+    "noqa_row": 88,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-method"
+  },
+  {
+    "cell": null,
+    "code": "D102",
+    "end_location": {
+      "column": 17,
+      "row": 103
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 9,
+      "row": 103
+    },
+    "message": "Missing docstring in public method",
+    "name": "undocumented-public-method",
+    "noqa_row": 103,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/undocumented-public-method"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 109,
+      "row": 107
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 101,
+      "row": 107
+    },
+    "message": "Line too long (108 > 100)",
+    "name": "line-too-long",
+    "noqa_row": 107,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  },
+  {
+    "cell": null,
+    "code": "E501",
+    "end_location": {
+      "column": 107,
+      "row": 173
+    },
+    "filename": "C:\\Users\\Андрей\\Desktop\\web-app_for_design-references-main\\src\\service.py",
+    "fix": null,
+    "location": {
+      "column": 101,
+      "row": 173
+    },
+    "message": "Line too long (106 > 100)",
+    "name": "line-too-long",
+    "noqa_row": 173,
+    "severity": "error",
+    "url": "https://docs.astral.sh/ruff/rules/line-too-long"
+  }
+]

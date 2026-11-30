@@ -1,0 +1,650 @@
+{
+  "timestamp": "2026-11-30T17:18:51.373045+00:00",
+  "status": "PASS",
+  "python_symbols_checked": 43,
+  "python_symbols": [
+    {
+      "symbol": "src.models",
+      "kind": "module",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Catalog",
+      "kind": "class",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Catalog.add_reference",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "ref"
+      ],
+      "docstring_args": [
+        "ref"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Catalog.filter_by_tags",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "tags"
+      ],
+      "docstring_args": [
+        "tags"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Catalog.remove_category",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "category_name"
+      ],
+      "docstring_args": [
+        "category_name"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Catalog.remove_reference",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "ref_id"
+      ],
+      "docstring_args": [
+        "ref_id"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Catalog.search",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "query"
+      ],
+      "docstring_args": [
+        "query"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Collection",
+      "kind": "class",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Collection.add_reference",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "ref_id"
+      ],
+      "docstring_args": [
+        "ref_id"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Collection.remove_reference",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "ref_id"
+      ],
+      "docstring_args": [
+        "ref_id"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Reference",
+      "kind": "class",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Reference.add_tag",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "tag"
+      ],
+      "docstring_args": [
+        "tag"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Reference.has_facet",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "namespace",
+        "value"
+      ],
+      "docstring_args": [
+        "namespace",
+        "value"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Reference.matches_tag",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "query_tag"
+      ],
+      "docstring_args": [
+        "query_tag"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Reference.remove_tag",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "tag"
+      ],
+      "docstring_args": [
+        "tag"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.Reference.validate",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [],
+      "docstring_args": [],
+      "args_match": true
+    },
+    {
+      "symbol": "src.models.ValidationError",
+      "kind": "class",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.repository",
+      "kind": "module",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.repository.Repository",
+      "kind": "class",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.repository.Repository.load",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [],
+      "docstring_args": [],
+      "args_match": true
+    },
+    {
+      "symbol": "src.repository.Repository.save",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "catalog",
+        "descriptions"
+      ],
+      "docstring_args": [
+        "catalog",
+        "descriptions"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.repository.reference_dto",
+      "kind": "function",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "ref"
+      ],
+      "docstring_args": [
+        "ref"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.audit",
+      "kind": "module",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.audit.Audit",
+      "kind": "class",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.audit.Audit.write",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "event",
+        "fields"
+      ],
+      "docstring_args": [
+        "event",
+        "fields"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.audit.timestamp",
+      "kind": "function",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [],
+      "docstring_args": [],
+      "args_match": true
+    },
+    {
+      "symbol": "src.service",
+      "kind": "module",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.service.ApiError",
+      "kind": "class",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.service.Service",
+      "kind": "class",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.service.Service.collection",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "identifier",
+        "detailed"
+      ],
+      "docstring_args": [
+        "identifier",
+        "detailed"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.service.Service.dispatch",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "operation",
+        "params",
+        "query",
+        "body"
+      ],
+      "docstring_args": [
+        "operation",
+        "params",
+        "query",
+        "body"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.service.Service.execute",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "operation",
+        "params",
+        "query",
+        "body"
+      ],
+      "docstring_args": [
+        "operation",
+        "params",
+        "query",
+        "body"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.service.Service.get",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "mapping",
+        "identifier"
+      ],
+      "docstring_args": [
+        "mapping",
+        "identifier"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.service.collection_name",
+      "kind": "function",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "body"
+      ],
+      "docstring_args": [
+        "body"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.service.invalid",
+      "kind": "function",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "detail"
+      ],
+      "docstring_args": [
+        "detail"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.service.text_field",
+      "kind": "function",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "body",
+        "name",
+        "maximum",
+        "required",
+        "nullable"
+      ],
+      "docstring_args": [
+        "body",
+        "name",
+        "maximum",
+        "required",
+        "nullable"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.service.validate_reference",
+      "kind": "function",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "body",
+        "create"
+      ],
+      "docstring_args": [
+        "body",
+        "create"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.api",
+      "kind": "module",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.api.Application",
+      "kind": "class",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "args_match": true
+    },
+    {
+      "symbol": "src.api.Application.__call__",
+      "kind": "method",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "environ",
+        "start_response"
+      ],
+      "docstring_args": [
+        "environ",
+        "start_response"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.api.create_app",
+      "kind": "function",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "data_path",
+        "log_path"
+      ],
+      "docstring_args": [
+        "data_path",
+        "log_path"
+      ],
+      "args_match": true
+    },
+    {
+      "symbol": "src.api.main",
+      "kind": "function",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [],
+      "docstring_args": [],
+      "args_match": true
+    },
+    {
+      "symbol": "src.api.problem",
+      "kind": "function",
+      "has_docstring": true,
+      "documented_in_sphinx": true,
+      "signature_params": [
+        "status",
+        "code",
+        "detail",
+        "path"
+      ],
+      "docstring_args": [
+        "status",
+        "code",
+        "detail",
+        "path"
+      ],
+      "args_match": true
+    }
+  ],
+  "rest_operations_checked": 16,
+  "rest_operations": [
+    {
+      "operationId": "listReferences",
+      "endpoint": "GET /references",
+      "present": true
+    },
+    {
+      "operationId": "createReference",
+      "endpoint": "POST /references",
+      "present": true
+    },
+    {
+      "operationId": "getReferenceById",
+      "endpoint": "GET /references/{id}",
+      "present": true
+    },
+    {
+      "operationId": "updateReference",
+      "endpoint": "PUT /references/{id}",
+      "present": true
+    },
+    {
+      "operationId": "deleteReference",
+      "endpoint": "DELETE /references/{id}",
+      "present": true
+    },
+    {
+      "operationId": "listCollections",
+      "endpoint": "GET /collections",
+      "present": true
+    },
+    {
+      "operationId": "createCollection",
+      "endpoint": "POST /collections",
+      "present": true
+    },
+    {
+      "operationId": "getCollectionById",
+      "endpoint": "GET /collections/{id}",
+      "present": true
+    },
+    {
+      "operationId": "updateCollection",
+      "endpoint": "PUT /collections/{id}",
+      "present": true
+    },
+    {
+      "operationId": "deleteCollection",
+      "endpoint": "DELETE /collections/{id}",
+      "present": true
+    },
+    {
+      "operationId": "addReferenceToCollection",
+      "endpoint": "POST /collections/{id}/references/{ref_id}",
+      "present": true
+    },
+    {
+      "operationId": "removeReferenceFromCollection",
+      "endpoint": "DELETE /collections/{id}/references/{ref_id}",
+      "present": true
+    },
+    {
+      "operationId": "listCategories",
+      "endpoint": "GET /categories",
+      "present": true
+    },
+    {
+      "operationId": "createCategory",
+      "endpoint": "POST /categories",
+      "present": true
+    },
+    {
+      "operationId": "deleteCategory",
+      "endpoint": "DELETE /categories/{name}",
+      "present": true
+    },
+    {
+      "operationId": "getHealthStatus",
+      "endpoint": "GET /health",
+      "present": true
+    }
+  ],
+  "schemas_checked": 14,
+  "schemas": [
+    {
+      "schema": "ReferenceResponseDto",
+      "present": true
+    },
+    {
+      "schema": "ReferenceCreateDto",
+      "present": true
+    },
+    {
+      "schema": "ReferenceUpdateDto",
+      "present": true
+    },
+    {
+      "schema": "ReferenceListResponse",
+      "present": true
+    },
+    {
+      "schema": "CollectionResponseDto",
+      "present": true
+    },
+    {
+      "schema": "CollectionCreateDto",
+      "present": true
+    },
+    {
+      "schema": "CollectionWithReferencesDto",
+      "present": true
+    },
+    {
+      "schema": "CategoryResponseDto",
+      "present": true
+    },
+    {
+      "schema": "CategoryCreateDto",
+      "present": true
+    },
+    {
+      "schema": "CategoryMigrationReportDto",
+      "present": true
+    },
+    {
+      "schema": "HealthStatusDto",
+      "present": true
+    },
+    {
+      "schema": "ProblemDetails",
+      "present": true
+    },
+    {
+      "schema": "InvalidParam",
+      "present": true
+    },
+    {
+      "schema": "CollectionUpdateDto",
+      "present": true
+    }
+  ]
+}

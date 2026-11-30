@@ -1,0 +1,230 @@
+{
+  "timestamp": "2026-11-30T17:18:24.032161+00:00",
+  "status": "PASS",
+  "glossary_terms_extracted": [
+    "Reference",
+    "Category",
+    "Collection",
+    "Tag",
+    "Facet Tag",
+    "Note",
+    "Conjunctive Filtering (AND)",
+    "Full-Text Search",
+    "Search Space",
+    "URL Sanitization",
+    "Fallback Reassignment"
+  ],
+  "entities_checked": [
+    {
+      "symbol": "Reference",
+      "kind": "Class",
+      "module": "src/models.py",
+      "present_in_code": true,
+      "glossary_aligned": true
+    },
+    {
+      "symbol": "Collection",
+      "kind": "Class",
+      "module": "src/models.py",
+      "present_in_code": true,
+      "glossary_aligned": true
+    },
+    {
+      "symbol": "Catalog",
+      "kind": "Class",
+      "module": "src/models.py",
+      "present_in_code": true,
+      "glossary_aligned": true
+    },
+    {
+      "symbol": "ValidationError",
+      "kind": "Exception",
+      "module": "src/models.py",
+      "present_in_code": true,
+      "glossary_aligned": true
+    },
+    {
+      "symbol": "Repository",
+      "kind": "Class",
+      "module": "src/repository.py",
+      "present_in_code": true,
+      "glossary_aligned": true
+    },
+    {
+      "symbol": "Audit",
+      "kind": "Class",
+      "module": "src/audit.py",
+      "present_in_code": true,
+      "glossary_aligned": true
+    },
+    {
+      "symbol": "Service",
+      "kind": "Class",
+      "module": "src/service.py",
+      "present_in_code": true,
+      "glossary_aligned": true
+    },
+    {
+      "symbol": "ApiError",
+      "kind": "Exception",
+      "module": "src/service.py",
+      "present_in_code": true,
+      "glossary_aligned": true
+    },
+    {
+      "symbol": "Application",
+      "kind": "Class",
+      "module": "src/api.py",
+      "present_in_code": true,
+      "glossary_aligned": true
+    }
+  ],
+  "methods_checked": [
+    {
+      "symbol": "Reference.validate",
+      "module": "src/models.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Reference.add_tag",
+      "module": "src/models.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Reference.remove_tag",
+      "module": "src/models.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Reference.matches_tag",
+      "module": "src/models.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Reference.has_facet",
+      "module": "src/models.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Collection.add_reference",
+      "module": "src/models.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Collection.remove_reference",
+      "module": "src/models.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Catalog.add_reference",
+      "module": "src/models.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Catalog.remove_reference",
+      "module": "src/models.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Catalog.filter_by_tags",
+      "module": "src/models.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Catalog.search",
+      "module": "src/models.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Catalog.remove_category",
+      "module": "src/models.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "reference_dto",
+      "module": "src/repository.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Repository.load",
+      "module": "src/repository.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Repository.save",
+      "module": "src/repository.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "timestamp",
+      "module": "src/audit.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Audit.write",
+      "module": "src/audit.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "validate_reference",
+      "module": "src/service.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "collection_name",
+      "module": "src/service.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Service.collection",
+      "module": "src/service.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Service.execute",
+      "module": "src/service.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "Service.dispatch",
+      "module": "src/service.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "problem",
+      "module": "src/api.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "create_app",
+      "module": "src/api.py",
+      "present_in_code": true
+    },
+    {
+      "symbol": "main",
+      "module": "src/api.py",
+      "present_in_code": true
+    }
+  ],
+  "openapi_operations_count": 16,
+  "service_operations_matched": [
+    "addReferenceToCollection",
+    "createCategory",
+    "createCollection",
+    "createReference",
+    "deleteCategory",
+    "deleteCollection",
+    "deleteReference",
+    "getCollectionById",
+    "getHealthStatus",
+    "getReferenceById",
+    "listCategories",
+    "listCollections",
+    "listReferences",
+    "removeReferenceFromCollection",
+    "updateCollection",
+    "updateReference"
+  ],
+  "missing_operations": [],
+  "extra_camel_case_tokens": []
+}

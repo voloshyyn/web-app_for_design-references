@@ -2,7 +2,7 @@ F                                                                        [100%]
 ================================== FAILURES ===================================
 ____________ test_rename_preserves_identity_links_and_persistence _____________
 
-api = <function api.<locals>.call at 0x000001D2E988CF40>
+api = <function api.<locals>.call at 0x000001EEEAB2ED40>
 
     def test_rename_preserves_identity_links_and_persistence(api):
         ref = new_ref(api)
@@ -17,7 +17,7 @@ api = <function api.<locals>.call at 0x000001D2E988CF40>
 tests\test_addendum.py:14: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-method = 'PUT', path = '/collections/50b385d17cb04b249ba859c607b9f927'
+method = 'PUT', path = '/collections/4a13286da7af47cd8803eff718576592'
 body = {'name': 'Client pitch'}, status = 200, template = '/collections/{id}'
 raw = None
 
@@ -32,11 +32,11 @@ raw = None
         with response:
             payload = response.read()
 >           assert response.status == status, payload
-E           AssertionError: b'{"type": "about:blank", "title": "Not Implemented", "status": 501, "detail": "Audit fault injection", "code": "INJEC..., "timestamp": "2026-11-15T18:19:33.963849+00:00", "instance": "/api/v1/collections/50b385d17cb04b249ba859c607b9f927"}'
+E           AssertionError: b'{"type": "about:blank", "title": "Not Implemented", "status": 501, "detail": "Audit fault injection", "code": "INJEC..., "timestamp": "2026-11-30T17:13:03.846662+00:00", "instance": "/api/v1/collections/4a13286da7af47cd8803eff718576592"}'
 E           assert 501 == 200
 E            +  where 501 = <HTTPError 501: 'Not Implemented'>.status
 
 tests\test_api.py:51: AssertionError
 =========================== short test summary info ===========================
 FAILED tests/test_addendum.py::test_rename_preserves_identity_links_and_persistence
-1 failed in 0.68s
+1 failed in 0.67s

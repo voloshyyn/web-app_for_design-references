@@ -1,9 +1,9 @@
 Name                Stmts   Miss  Cover   Missing
 -------------------------------------------------
-src\api.py             87     13    85%   57, 65, 97-106, 110
-src\audit.py           14      0   100%
-src\models.py         102      2    98%   131, 147
+src\api.py             90     13    86%   123, 131, 205-214, 218
+src\audit.py           15      0   100%
+src\models.py         100      2    98%   241, 275
 src\repository.py      42      0   100%
-src\service.py        160      3    98%   48, 57, 190
+src\service.py        161      3    98%   117, 130, 407
 -------------------------------------------------
-TOTAL                 405     18    96%
+TOTAL                 408     18    96%

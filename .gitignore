@@ -3,6 +3,7 @@ __pycache__/
 *.pyo
 *.docx
 .lab5-deps/
+.lab6-deps/
 .venv/
 .coverage
 tmp/
